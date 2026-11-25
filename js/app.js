@@ -3,7 +3,6 @@
 // Alur mengikuti flowchart: Login -> Pilih Zona -> Status -> Selesai
 // =====================================================
 import { validasiLogin, indeksZona, status, kelasStatus, sisa, penuh, rekomendasiTerdekat, formatDurasi } from "./logika.js";
-import { FIREBASE_CONFIG } from "./firebase-config.js";
 import { buatPenyimpanan } from "./data.js";
 
 const el = (id) => document.getElementById(id);
@@ -252,13 +251,13 @@ el("btnKeluar").addEventListener("click", keluarApp);
 // ---------- Mulai aplikasi ----------
 (async function mulai() {
   try {
-    store = await buatPenyimpanan(FIREBASE_CONFIG);
+    store = await buatPenyimpanan();
   } catch (e) {
     el("modeInfo").textContent = "Gagal memuat";
-    appEl.innerHTML = `<section class="card"><p class="err">Gagal memuat Firebase: ${esc(e.message)}. Periksa koneksi internet dan isi firebase-config.js.</p></section>`;
+    appEl.innerHTML = `<section class="card"><p class="err">Gagal memuat penyimpanan data: ${esc(e.message)}.</p></section>`;
     return;
   }
-  el("modeInfo").textContent = store.mode === "demo" ? "Mode demo (data di perangkat ini)" : "Terhubung ke database";
+  el("modeInfo").textContent = "Data tersimpan di perangkat ini";
   const user = await store.userSaatIni();
   if (user) await setelahLogin(user);
   gambar();
