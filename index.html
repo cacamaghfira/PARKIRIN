@@ -1,33 +1,113 @@
 <!DOCTYPE html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#25324A" />
-    <title>PARKIRIN</title>
-    <link rel="manifest" href="manifest.json" />
-    <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <header class="topbar">
-      <div class="brand">
-        <span class="logo">P</span>
-        <div>
-          <h1>PARKIRIN</h1>
-          <small id="modeInfo">Memuat...</small>
-        </div>
-      </div>
-      <button id="btnKeluar" class="btn-ghost" hidden>Keluar</button>
-    </header>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PARKIRIN - Sistem Informasi Parkir Kampus USK</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div id="v-beranda">
+<header class="hd"><div class="wrap">
+  <a class="brand" href="#beranda"><span class="logo">P</span>PARKIRIN</a>
+  <nav class="nav"><a href="#kondisi">Kondisi Parkir</a><a href="#jam-sibuk">Jam Sibuk</a><a href="#aturan">Aturan</a><a href="#bantuan">Bantuan</a></nav>
+  <a class="btn g sm" href="#masuk">Masuk</a>
+</div></header>
 
-    <ol class="steps" id="steps"></ol>
+<section class="hero"><div class="wrap">
+  <div class="live"><span id="waktu"></span><span id="buka" class="tag"></span></div>
+  <h1>Parkir di USK jadi lebih <em>mudah dan teratur</em></h1>
+  <p>Pantau kondisi area parkir di setiap gedung Universitas Syiah Kuala secara langsung, lalu pilih area parkir terdekat.</p>
+  <a class="btn g" href="#masuk">Masuk untuk Parkir</a>
+  <a class="btn o" style="color:#fff;border-color:#fff;margin-left:8px" href="#kondisi">Lihat Kondisi Parkir</a>
+</div></section>
 
-    <!-- Seluruh layar (login, pilih zona, status, selesai) digambar ke sini oleh js/app.js -->
-    <main id="app" class="app"></main>
+<main class="wrap">
+<section id="kondisi" class="sec">
+  <div class="eyebrow">Info Langsung</div><h2>Kondisi Parkir Saat Ini</h2>
+  <p class="sub">Status mengikuti hari dan jam saat halaman dibuka. Setiap gedung memiliki beberapa area parkir dengan jarak berbeda.</p>
+  <label style="margin-top:0" for="gedung">Pilih gedung</label>
+  <select id="gedung" style="max-width:420px;margin-bottom:16px"></select>
+  <div id="area" class="grid"></div>
+</section>
 
-    <footer>PARKIRIN · Sistem informasi parkir kampus</footer>
+<section id="jam-sibuk" class="sec">
+  <div class="eyebrow">Analisis</div><h2>Jam Sibuk Kampus</h2>
+  <p class="sub">Semakin banyak kelas berlangsung, semakin padat area kampus. Data jadwal perkuliahan diambil dari portal data resmi USK.</p>
+  <div class="card"><h3>Perkiraan kepadatan hari ini</h3><div id="hari-ini"></div><p id="saran" style="margin:10px 0 0"></p></div>
+  <div class="g2">
+    <div class="card"><h3>Hari Perkuliahan</h3><div class="row"><span class="mut">Seluruh jadwal</span><b style="font-size:1.6rem;color:var(--ok)">12.645 kelas</b></div><div id="cHari"></div><table id="tHari"></table></div>
+    <div class="card"><h3>Jam Perkuliahan</h3><div class="row"><span class="mut">Seluruh jadwal</span><b style="font-size:1.6rem;color:#e0661a">12.645 kelas</b></div><div id="cJam"></div><table id="tJam"></table></div>
+  </div>
+</section>
 
-    <script type="module" src="js/app.js"></script>
-  </body>
-</html>
+<section id="aturan" class="sec">
+  <div class="eyebrow">Ketentuan</div><h2>Aturan Pengguna Parkir</h2>
+  <div class="g2" style="margin-top:14px">
+    <div class="card"><h3>Mahasiswa</h3><span class="mut">Masuk dengan NIM. Dapat memakai area parkir mahasiswa. Area khusus dosen tidak boleh digunakan.</span></div>
+    <div class="card"><h3>Dosen</h3><span class="mut">Memiliki area parkir khusus di setiap gedung dengan jumlah petak lebih terbatas.</span></div>
+    <div class="card"><h3>Pengaduan Kendaraan</h3><span class="mut">Bila kendaraan menghalangi jalan atau terjadi sesuatu, pengguna yang sedang parkir dapat membuat pengaduan. Pemilik melihatnya di berandanya sendiri.</span></div>
+    <div class="card"><h3>Jam Operasional</h3><span class="mut">Setiap hari pukul 06.00 sampai 21.00 WIB. Check-in hanya dapat dilakukan saat area parkir dibuka.</span></div>
+  </div>
+</section>
+
+<section id="bantuan" class="sec">
+  <div class="eyebrow">Bantuan</div><h2>Pertanyaan Umum</h2>
+  <details><summary>Mengapa harus menggunakan PARKIRIN?</summary><p>Untuk memudahkan setiap pengguna kendaraan di kampus ini menemukan parkir dengan cepat, tanpa harus berputar-putar mencari tempat kosong.</p></details>
+  <details><summary>Mengapa harus menambahkan plat nomor?</summary><p>Plat dipakai untuk mencatat parkirmu. Plat juga membuat pemilik kendaraan dapat menerima pengaduan di berandanya sendiri bila terjadi sesuatu pada kendaraannya, misalnya menghalangi jalan.</p></details>
+  <details><summary>Apakah dosen juga bisa menggunakannya?</summary><p>Bisa. Dosen masuk dengan ID dan memiliki area parkir khusus di setiap gedung.</p></details>
+  <details><summary>Bagaimana PARKIRIN menemukan parkir yang sesuai untuk kita?</summary><p>Dengan menghitung kepadatan setiap area parkir dan jarak terdekat dari gedung yang dituju. Langkahnya:</p>
+    <ol class="mut" style="margin:8px 0 0 18px"><li>Hanya area yang boleh dipakai sesuai kategori penggunamu (mahasiswa atau dosen) yang dipertimbangkan.</li><li>Area yang sudah penuh untuk jenis kendaraanmu (motor atau mobil) dilewati.</li><li>Sisanya diurutkan dari jarak terdekat ke gedung tujuan, dan yang paling dekat direkomendasikan.</li><li>Bila semua area di gedung itu penuh, dicari area terdekat di gedung lain.</li></ol></details>
+  <details><summary>Bagaimana kondisi parkir bisa diketahui secara real time?</summary><p>Aplikasi ini berjalan karena semua orang di lingkungan kampus memakainya. Setiap pengguna yang parkir dan keluar langsung memperbarui jumlah kendaraan di area tersebut, sehingga data kepadatan diperoleh secara real time. Semakin banyak yang memakai, semakin akurat informasinya.</p></details>
+  <details><summary>Bagaimana jika ada yang lupa check-out?</summary><p>Sistem melakukan check-out otomatis saat area parkir tutup pukul 21.00, dan pengguna bisa check-out kapan saja sebelumnya. Data kepadatan bersifat perkiraan yang makin akurat bila makin banyak pengguna rutin check-in dan check-out.</p></details>
+  <details><summary>Bagaimana pengaduan bekerja dan apakah identitas pelapor terlihat?</summary><p>Pengguna yang sedang parkir memilih lokasi, memasukkan plat, dan menulis keperluannya. Pengaduan muncul di beranda pemilik kendaraan yang terdaftar. Pemilik tidak melihat siapa pelapornya, dan pelapor dibatasi 5 pengaduan per jam.</p></details>
+</section>
+</main>
+<footer>PARKIRIN · Sistem Informasi Parkir Universitas Syiah Kuala</footer>
+
+
+</div>
+<div id="v-masuk" hidden>
+<div class="login">
+  <div class="side">
+    <a class="brand" href="#beranda"><span class="logo">P</span>PARKIRIN</a>
+    <h1>Parkir kampus tanpa berputar-putar</h1>
+    <p>Pilih area parkir terdekat dari gedung tujuanmu di Universitas Syiah Kuala.</p>
+  </div>
+  <div class="form"><div class="box">
+    <a href="#beranda" class="mut" style="text-decoration:none">← Kembali ke beranda</a>
+    <h2 style="margin-top:14px">Masuk ke akun</h2>
+    <p class="sub">Pilih kategori pengguna lalu masukkan data akunmu.</p>
+    <div class="seg" id="peran"><button type="button" data-p="mahasiswa" class="on">🎓 Mahasiswa</button><button type="button" data-p="dosen">👨‍🏫 Dosen</button></div>
+    <div id="blokAkun">
+      <label for="nim" id="lNim">NIM</label>
+      <input id="nim" inputmode="numeric" maxlength="20" autocomplete="username" placeholder="Masukkan NIM">
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" placeholder="Masukkan password">
+    </div>
+    <p id="pesan" class="err" hidden></p>
+    <button id="masuk" class="btn full" style="margin-top:20px">Masuk</button>
+  </div></div>
+</div>
+
+
+</div>
+<div id="v-app" hidden>
+<header class="hd"><div class="wrap">
+  <a class="brand" href="#app"><span class="logo">P</span>PARKIRIN</a>
+  <nav class="nav" id="tabs"></nav>
+  <span id="user" class="mut" style="color:#d5dcec;font-size:.85rem"></span>
+  <button id="keluar" class="btn g sm">Keluar</button>
+</div></header>
+<main class="wrap" id="isi" style="padding-top:22px;padding-bottom:40px"></main>
+
+
+</div>
+<script src="js/alat-bantu/pintasan-dom.js"></script>
+<script src="js/alat-bantu/fungsi-bantu.js"></script>
+<script src="js/data/daftar-gedung.js"></script>
+<script src="js/data/jadwal-kuliah-dan-jam-buka.js"></script>
+<script src="js/logika/area-parkir.js"></script>
+<script src="js/logika/kepadatan-parkir.js"></script>
+<script src="js/logika/penyimpanan-data.js"></script>
+<script src="js/alat-bantu/link-google-maps.js"></script>
+<script src="js/halaman/halaman-beranda.js"></script>
+<script src="js/halaman/halaman-login.js"></script>
+<script src="js/halaman/halaman-pengguna.js"></script>
+<script src="js/pengatur-halaman.js"></script></body></html>
