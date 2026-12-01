@@ -70,3 +70,11 @@ html{scroll-behavior:smooth;scroll-padding-top:70px}
 
 /* tampilan HP: jarak tepi lebih kecil di layar sempit */
 @media(max-width:480px){.wrap{padding:0 14px}}
+
+/* HP: header dibuat bertingkat supaya menu tab tidak terhimpit */
+@media(max-width:640px){
+  .hd .wrap{height:auto;flex-wrap:wrap;gap:6px 12px;padding-top:10px;padding-bottom:8px}
+  .hd .brand{flex:1}
+  .hd .nav{order:3;flex:1 1 100%;min-width:0}
+}
+@media(max-width:480px){#user{display:none}}
